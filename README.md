@@ -135,13 +135,14 @@ ABC is written in C and can be compiled with GCC.
 For example:
 
 ```bash
+cd src
 gcc -Ofast -flto *.c -o abc.exe
 ```
 
-or just:
+or, from the repository root:
 
 ```bash
-make
+make -C src
 ```
 
 The resulting executable communicates using the **UCI (Universal Chess Interface)** protocol and can therefore be connected to a compatible chess GUI.
@@ -271,3 +272,18 @@ Fix it.
 Then make ABC stronger — or write your own engine.
 
 **Happy chess programming.**
+
+## Reproducing this checkout
+
+Clone this copy and compile using GCC and Make:
+
+```bash
+git clone https://github.com/siaslas/abc.git
+cd abc
+make -C src
+./src/abc
+```
+
+On Windows the Makefile names the executable `src/abc.exe`. The engine reads UCI commands on standard input. Try `uci`, `isready`, `position startpos`, and `go depth 3`; wait for the search result, then enter `quit`. A compatible chess GUI can launch the executable as a UCI engine.
+
+Open `index.html` locally to read the bundled book and `book/` chapters. The PGN file in the root is an example game collection. The upstream book and author attribution are retained above; this checkout does not define a separate automated test target.
